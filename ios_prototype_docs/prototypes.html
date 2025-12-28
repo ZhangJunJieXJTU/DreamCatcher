@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamCatcher iOS Prototypes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #f0f0f0; }
+        .ios-device {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            border: 12px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #333;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 50;
+        }
+        .status-bar {
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 24px;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 40;
+            position: absolute;
+            width: 100%;
+            top: 0;
+        }
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.5;
+        }
+        .glass-tab {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border-top: 0.5px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body class="p-10 flex flex-wrap justify-center gap-10">
+
+    <!-- Screen 1: Home / Recording -->
+    <div class="ios-device bg-gray-900 text-white">
+        <div class="notch"></div>
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="flex gap-1">
+                <span>Signal</span>
+                <span>Wifi</span>
+                <span>Bat</span>
+            </div>
+        </div>
+
+        <!-- 3D Background Simulation -->
+        <div class="absolute inset-0 opacity-40" style="background: radial-gradient(circle at 50% 50%, #4f46e5 0%, transparent 60%);"></div>
+
+        <!-- Content -->
+        <div class="flex-1 flex flex-col items-center justify-center p-6 relative z-10 mt-10">
+            <h1 class="text-3xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300">DreamCatcher</h1>
+            <p class="text-gray-400 text-sm mb-12">Capture your dreams in starlight</p>
+
+            <!-- Visualizer Circle -->
+            <div class="w-48 h-48 rounded-full border border-white/20 flex items-center justify-center relative mb-12">
+                <div class="absolute w-40 h-40 bg-purple-500/20 rounded-full blur-xl animate-pulse"></div>
+                <div class="w-16 h-1 bg-white rounded-full animate-bounce mx-1"></div>
+                <div class="w-16 h-1 bg-white rounded-full animate-bounce mx-1" style="animation-delay: 0.1s"></div>
+                <div class="w-16 h-1 bg-white rounded-full animate-bounce mx-1" style="animation-delay: 0.2s"></div>
+            </div>
+
+            <p class="text-xl text-center font-light mb-8 px-4">"I was flying over a city made of crystal..."</p>
+
+            <!-- Record Button -->
+            <button class="w-20 h-20 rounded-full bg-red-500 shadow-lg shadow-red-500/30 border-4 border-gray-800 flex items-center justify-center transform active:scale-95 transition">
+                <div class="w-8 h-8 bg-white rounded-sm"></div>
+            </button>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="glass-tab h-20 pb-5 flex justify-around items-center px-2 z-20">
+            <div class="flex flex-col items-center text-purple-400">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Record</span>
+            </div>
+            <div class="flex flex-col items-center text-gray-500">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Calendar</span>
+            </div>
+            <div class="flex flex-col items-center text-gray-500">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Gallery</span>
+            </div>
+        </div>
+        <div class="home-indicator"></div>
+    </div>
+
+    <!-- Screen 2: Processing (Star Track) -->
+    <div class="ios-device bg-black text-white">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:42</span><span>...</span></div>
+
+        <div class="flex-1 flex flex-col items-center justify-center relative z-10">
+            <!-- Star Track Loader -->
+            <div class="relative w-64 h-64">
+                <div class="absolute inset-0 border-t-2 border-r-2 border-purple-500/50 rounded-full animate-spin" style="animation-duration: 3s"></div>
+                <div class="absolute inset-4 border-b-2 border-l-2 border-blue-400/50 rounded-full animate-spin" style="animation-duration: 2s; animation-direction: reverse"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-xs font-mono text-purple-300 animate-pulse">ANALYZING</span>
+                </div>
+            </div>
+            
+            <div class="mt-12 space-y-4 w-full px-10">
+                <div class="flex items-center gap-3 text-sm text-gray-400">
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span>Text Transcript</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-purple-400">
+                    <div class="w-2 h-2 rounded-full bg-purple-500 animate-ping"></div>
+                    <span>Optimizing Prompt...</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-gray-600">
+                    <div class="w-2 h-2 rounded-full bg-gray-700"></div>
+                    <span>Generating Image</span>
+                </div>
+            </div>
+        </div>
+        <div class="home-indicator"></div>
+    </div>
+
+    <!-- Screen 3: Postcard / Result -->
+    <div class="ios-device bg-gray-100 text-gray-900">
+        <div class="notch"></div>
+        <div class="status-bar text-black"><span>9:43</span><span>...</span></div>
+
+        <div class="flex-1 flex flex-col p-4 pt-14 overflow-y-auto">
+            <!-- Postcard Preview -->
+            <div class="bg-white p-3 shadow-xl transform rotate-1 mb-6" style="border-radius: 2px;">
+                <div class="aspect-[4/3] bg-gray-200 mb-4 overflow-hidden relative">
+                    <!-- Placeholder Image -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                        AI Generated Dream
+                    </div>
+                </div>
+                <div class="px-2 pb-4">
+                    <h2 class="font-serif text-xl italic text-gray-800 mb-2">Crystal City</h2>
+                    <p class="font-serif text-xs text-gray-500 leading-relaxed">
+                        I was flying over a city made of crystal, reflecting the light of three moons...
+                    </p>
+                    <div class="mt-4 flex justify-between items-end border-t pt-2">
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">Dec 28, 2025</span>
+                        <span class="text-[10px] text-gray-400">DreamCatcher</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-4 px-2">
+                <button class="bg-black text-white py-3 rounded-xl font-medium text-sm flex items-center justify-center gap-2">
+                    <span>Save Image</span>
+                </button>
+                <button class="bg-blue-500 text-white py-3 rounded-xl font-medium text-sm flex items-center justify-center gap-2">
+                    <span>Share</span>
+                </button>
+            </div>
+            
+            <!-- Analysis Card -->
+            <div class="mt-6 bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-semibold text-sm mb-2 text-purple-600">Dream Interpretation</h3>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                    Flying often represents a desire for freedom. The crystal structures suggest clarity coming to a complex situation in your waking life.
+                </p>
+            </div>
+        </div>
+        <div class="home-indicator bg-black"></div>
+    </div>
+
+    <!-- Screen 4: Calendar -->
+    <div class="ios-device bg-white text-gray-900">
+        <div class="notch"></div>
+        <div class="status-bar text-black"><span>9:43</span><span>...</span></div>
+
+        <div class="flex-1 flex flex-col pt-14">
+            <div class="px-6 mb-4">
+                <h1 class="text-2xl font-bold">December 2025</h1>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="px-4">
+                <div class="grid grid-cols-7 gap-y-4 text-center text-xs font-medium text-gray-400 mb-2">
+                    <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                </div>
+                <div class="grid grid-cols-7 gap-y-2 place-items-center">
+                    <!-- Empty days -->
+                    <div></div><div></div><div></div>
+                    <!-- Days -->
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">1</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">2</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">3</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">4</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">5</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">6</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">7</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">8</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">9</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">10</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">11</div>
+                    <!-- Active Day -->
+                    <div class="w-9 h-9 flex items-center justify-center text-sm font-bold text-white bg-purple-600 rounded-full shadow-lg shadow-purple-200">12</div>
+                    <div class="w-8 h-8 flex items-center justify-center text-sm">13</div>
+                    <!-- Has Data Day -->
+                    <div class="w-8 h-8 flex items-center justify-center text-sm relative">
+                        14
+                        <div class="absolute bottom-1 w-1 h-1 bg-purple-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List for selected day -->
+            <div class="mt-8 flex-1 bg-gray-50 rounded-t-[30px] p-6 shadow-inner">
+                <h3 class="font-semibold text-gray-900 mb-4">Dec 12 Dreams</h3>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex gap-4">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-lg flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-medium text-sm">Ocean Sunset</h4>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">The water was gold and the sky was purple...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="glass-tab h-20 pb-5 flex justify-around items-center px-2 z-20 border-t border-gray-200 bg-white/90">
+            <div class="flex flex-col items-center text-gray-400">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Record</span>
+            </div>
+            <div class="flex flex-col items-center text-purple-600">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Calendar</span>
+            </div>
+            <div class="flex flex-col items-center text-gray-400">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Gallery</span>
+            </div>
+        </div>
+        <div class="home-indicator bg-black"></div>
+    </div>
+
+    <!-- Screen 5: Gallery (Masonry) -->
+    <div class="ios-device bg-black text-white">
+        <div class="notch"></div>
+        <div class="status-bar"><span>9:44</span><span>...</span></div>
+
+        <div class="flex-1 flex flex-col pt-14">
+            <div class="px-6 mb-4 flex justify-between items-end">
+                <h1 class="text-2xl font-bold">Dream Gallery</h1>
+                <span class="text-xs text-purple-400">12 Dreams</span>
+            </div>
+
+            <!-- Filter Chips -->
+            <div class="px-6 mb-6 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                <span class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-medium">All</span>
+                <span class="px-4 py-1.5 rounded-full bg-gray-800 text-gray-300 text-xs font-medium">Lucid</span>
+                <span class="px-4 py-1.5 rounded-full bg-gray-800 text-gray-300 text-xs font-medium">Nightmare</span>
+                <span class="px-4 py-1.5 rounded-full bg-gray-800 text-gray-300 text-xs font-medium">Flying</span>
+            </div>
+
+            <!-- Masonry Grid Simulation -->
+            <div class="flex-1 overflow-y-auto px-4 pb-24">
+                <div class="flex gap-3">
+                    <!-- Column 1 -->
+                    <div class="flex flex-col gap-3 w-1/2">
+                        <div class="w-full aspect-[3/4] bg-indigo-900 rounded-2xl relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <span class="absolute bottom-3 left-3 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Flying</span>
+                        </div>
+                        <div class="w-full aspect-square bg-purple-900 rounded-2xl"></div>
+                        <div class="w-full aspect-[3/4] bg-blue-900 rounded-2xl"></div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex flex-col gap-3 w-1/2">
+                        <div class="w-full aspect-square bg-pink-900 rounded-2xl"></div>
+                        <div class="w-full aspect-[3/4] bg-teal-900 rounded-2xl relative overflow-hidden">
+                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                             <span class="absolute bottom-3 left-3 text-xs font-medium">Deep Sea</span>
+                        </div>
+                        <div class="w-full aspect-square bg-gray-800 rounded-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="glass-tab h-20 pb-5 flex justify-around items-center px-2 z-20 absolute bottom-0 w-full">
+            <div class="flex flex-col items-center text-gray-500">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Record</span>
+            </div>
+            <div class="flex flex-col items-center text-gray-500">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Calendar</span>
+            </div>
+            <div class="flex flex-col items-center text-purple-400">
+                <div class="w-6 h-6 bg-current rounded mb-1"></div>
+                <span class="text-[10px]">Gallery</span>
+            </div>
+        </div>
+        <div class="home-indicator"></div>
+    </div>
+
+</body>
+</html>
